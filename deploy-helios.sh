@@ -110,13 +110,12 @@ ssh -p $SSH_PORT $SSH_USER@$SSH_HOST << ENDSSH
 pkill -9 -f wildfly 2>/dev/null || true
 sleep 5
 
-cp ~/webapps/person-management-system.war ~/wildfly-31.0.1.Final/standalone/deployments/
+cp ~/webapps/person-management-system.war ~/wildfly-preview-26.1.3.Final/standalone/deployments/
 
-cd ~/wildfly-31.0.1.Final
-unset _JAVA_OPTIONS
+cd ~/wildfly-preview-26.1.3.Final
+export _JAVA_OPTIONS="-Xmx1024M -XX:MaxMetaspaceSize=2048m"
 
-JAVA_OPTS="-Xms512m -Xmx1024m -XX:MetaspaceSize=384m -XX:MaxMetaspaceSize=768m --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED" \\
-./bin/standalone.sh -b 0.0.0.0 -bmanagement=0.0.0.0 -Djboss.http.port=$WILDFLY_PORT > ~/wildfly.log 2>&1 &
+nohup ./bin/standalone.sh -b 0.0.0.0 -bmanagement=0.0.0.0 > ~/wildfly.log 2>&1 &
 
 sleep 40
 
